@@ -101,6 +101,15 @@
         // 左手側のクリックコンボ（F+D / G+D / S+D+F）は、打鍵の遅延を疑って削除した。
         // ホームポジションのS/D/F/Gがコンボ参加キーになるのを避けるため。
         // 遅延の原因が別だと判明したら復活させてよい。
+
+        // スクロール: O + P を押さえている間 Scroll層(6)。DEL長押しスクロールの誤爆(削除)対策。
+        // 文字入力中("op"など)は発動しない。
+        combo_scroll_layer {
+            bindings = <&mo 6>;
+            key-positions = <9 10>; // O + P
+            timeout-ms = <60>;
+            require-prior-idle-ms = <150>;
+        };
     };
 
     keymap {

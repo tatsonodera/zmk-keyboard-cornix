@@ -27,7 +27,8 @@ manifest:
         file: app/west.yml
     - name: zmk-helpers
       remote: urob
-      revision: main
+      # 2026-08 時点に固定(最新だとドングルのRAMに収まらないことがあるため)
+      revision: 95edb8f15ef1d1bd8332810555f8cf5837fbdd27
       clone-depth: 1
     #- name: zmk-rgbled-widget
     #  remote: hitsmaxft
@@ -54,7 +55,8 @@ manifest:
     # トラックボールの実行時調整（感度・回転・軸スナップ・マウスレイヤー）
     - name: zmk-module-runtime-input-processor
       remote: cormoran
-      revision: main
+      # 2026-08 時点に固定。2026-09以降の版ではドングルのRAMが約9KB溢れてビルドできない
+      revision: 43618985f8c9d5457cc333b7ca0733f2d361911e
     # 上記モジュールが設定の永続化に使うバックエンド
     - name: zmk-feature-custom-settings
       remote: cormoran
